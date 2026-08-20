@@ -11,6 +11,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const index = () => {
+
+  function track(arg0: string, id: string): void {
+    throw new Error("Function not implemented.");
+  }
+
   return (
     <View className="bg-[#0B0D0F] h-screen w-screen">
       <SafeAreaView className="h-full w-full">
@@ -18,7 +23,7 @@ const index = () => {
           <Text className="text-[#F4F6F5] text-4xl font-bold">Vault</Text>
           <Text className="text-[#3A3B3C] text-lg">{1} accounts</Text>
         </View>
-        <View className="bg-[#13161A] p-4 mx-3 rounded-2xl flex flex-row items-center border-1 border-[#fffffd99]">
+        <View className="bg-[#13161A] p-4 mx-3 rounded-2xl flex flex-row items-center border-1 border-white/6">
           <View className="px-2">
             <Ionicons name="search-outline" size={15} color="white" />
           </View>
@@ -32,17 +37,18 @@ const index = () => {
           </View>
         </View>
         <View className="h-full w-full">
-          <View className="p-3 h-[66%] w-full ">
-            <ScrollView>
-              <CodeCard />
-              <CodeCard />
-              <CodeCard />
-              <CodeCard />
-              <CodeCard />
-              <CodeCard />
-              <CodeCard />
-              <CodeCard />
-              <CodeCard />
+          <View className="p-3 h-[70%] w-full">
+            <ScrollView contentContainerClassName="gap-y-4" showsVerticalScrollIndicator={false}>
+              
+              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              
             </ScrollView>
           </View>
           <View className=" flex items-end justify-center p-4">
