@@ -6,7 +6,7 @@ import { Redirect } from "expo-router";
 const index = () => {
   const accountExsist: boolean = useStore((state:any)=> state.accountExsist )
 
-  if(!accountExsist){
+  if(accountExsist){
     return <Redirect href={"/Vault"} />
   }else{
     return <Redirect href={"/Vault/empty"} />

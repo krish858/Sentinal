@@ -9,12 +9,11 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter  } from "expo-router";
 
 const index = () => {
 
-  function track(arg0: string, id: string): void {
-    throw new Error("Function not implemented.");
-  }
+  const route = useRouter()
 
   return (
     <View className="bg-[#0B0D0F] h-screen w-screen">
@@ -53,7 +52,7 @@ const index = () => {
           </View>
           <View className=" flex items-end justify-center p-4">
             <View className="bg-[#4ED8C0] h-13.75 w-13.75 rounded-2xl">
-              <TouchableOpacity className="h-full flex items-center justify-center">
+              <TouchableOpacity onPress={()=>route.navigate("/Vault/Add")} className="h-full flex items-center justify-center">
                 <Ionicons name="add-outline" size={28} color="black" />
               </TouchableOpacity>
             </View>

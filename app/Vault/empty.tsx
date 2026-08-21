@@ -1,7 +1,10 @@
 import Feather from "@expo/vector-icons/Feather";
 import { Text, TouchableHighlight, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
+
 export default function Index() {
+  const route = useRouter()
   return (
     <View className="bg-[#0B0D0F] h-screen w-screen">
       <SafeAreaView>
@@ -16,7 +19,7 @@ export default function Index() {
               Add your first account and Sentinal will generate its codes on
               this device — offline, always.
             </Text>
-            <TouchableOpacity className="bg-[#4ED8C0] w-[85%] p-4 rounded-full">
+            <TouchableOpacity onPress={()=>route.navigate("/Vault/Add")} className="bg-[#4ED8C0] w-[85%] p-4 rounded-full">
               <Text className="text-center font-semibold">Add Accout</Text>
             </TouchableOpacity>
             <TouchableHighlight>
