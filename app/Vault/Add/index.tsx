@@ -15,7 +15,7 @@ const index = () => {
       <SafeAreaView className='h-full w-full'>
         <View className='flex h-full px-4 justify-around'>
           <View>
-            <TouchableOpacity onPress={()=>route.back()} >
+            <TouchableOpacity className='self-start' onPress={()=>route.back()} >
               <Text className='text-[#ffffff80] text-lg'>Cancel</Text>
             </TouchableOpacity>
           </View>
@@ -45,7 +45,7 @@ const index = () => {
                 <Text className="mt-1.5 text-[13px] leading-[20px] text-white/50">
                   Point the camera at the QR code shown by the service.
                 </Text>
-                <TouchableOpacity><Text className="mt-4 text-[13px] font-bold text-[#4ED8C0]">Open scanner →</Text></TouchableOpacity>
+                <TouchableOpacity className='self-start'><Text className="mt-4 text-[13px] font-bold text-[#4ED8C0]">Open scanner →</Text></TouchableOpacity>
               </View>
             </LinearGradient>
           </View>
@@ -57,7 +57,7 @@ const index = () => {
                 <Text className="mt-1.5 text-[13px] leading-[20px] text-white/50">
                   Type the secret if you can't scan — desktop setup, printed backup codes.
                 </Text>
-                <TouchableOpacity><Text className="mt-4 text-[13px] font-bold text-white">Enter key →</Text></TouchableOpacity>
+                <TouchableOpacity className='self-start' onPress={()=>route.navigate("/Vault/Add/Manual")}><Text className="mt-4 text-[13px] font-bold text-white">Enter key →</Text></TouchableOpacity>
           </View>
           
           <View className='bg-white/3 p-2 rounded-2xl'>
