@@ -1,6 +1,6 @@
 import CodeCard from "@/components/CodeCard";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import React from "react";
+import React, { useEffect } from "react";
 import {
   ScrollView,
   Text,
@@ -9,11 +9,18 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter  } from "expo-router";
+import { useRouter } from "expo-router";
+import { useStore } from "@/store";
+import { code } from "@/utils/GenCode";
 
 const index = () => {
 
   const route = useRouter()
+  const zlist = useStore((state)=> state.zlist) 
+
+  useEffect(()=>{
+    console.log(zlist)
+  },[])
 
   return (
     <View className="bg-[#0B0D0F] h-screen w-screen">
@@ -38,15 +45,7 @@ const index = () => {
         <View className="h-full w-full">
           <View className="p-3 h-[70%] w-full">
             <ScrollView contentContainerClassName="gap-y-4" showsVerticalScrollIndicator={false}>
-              
-              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
-              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
-              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
-              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
-              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
-              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
-              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
-              <CodeCard issuer="Ledger Desk" label="a.reyes@ledgerdesk.com" code="704218"/>
+              {zlist.map( (data,index) => <CodeCard key={index} issuer={data.issuer} label={data.account} code={"797979"}/>)}
               
             </ScrollView>
           </View>

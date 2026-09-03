@@ -45,7 +45,7 @@ const index = () => {
                 <Text className="mt-1.5 text-[13px] leading-[20px] text-white/50">
                   Point the camera at the QR code shown by the service.
                 </Text>
-                <TouchableOpacity className='self-start'><Text className="mt-4 text-[13px] font-bold text-[#4ED8C0]">Open scanner →</Text></TouchableOpacity>
+                <TouchableOpacity onPress={()=>route.navigate("/Vault/Add/Scanner")} className='self-start'><Text className="mt-4 text-[13px] font-bold text-[#4ED8C0]">Open scanner →</Text></TouchableOpacity>
               </View>
             </LinearGradient>
           </View>
