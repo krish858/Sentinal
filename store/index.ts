@@ -1,6 +1,13 @@
 import {create} from 'zustand'
+import {listItem} from "@/types"
 
-export const useStore = create((set)=>({
-    accountExsist : false,
-    setAccountExsist: (bool:boolean) => set({accountExsist : bool})
+type Store = {
+  zlist: listItem[];
+  setList: (zlist: listItem[]) => void;
+};
+
+
+export const useStore = create<Store>((set)=>({
+    zlist: [],
+    setList: (zlist) => {set({zlist})},
 }))

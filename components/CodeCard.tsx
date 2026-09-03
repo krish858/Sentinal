@@ -46,7 +46,7 @@ export default function CodeCard({
   const copy = async () => {
     await Clipboard.setStringAsync(code);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setTimeout(() => setCopied(false),500);
   };
 
   const warning = seconds <= 6;
